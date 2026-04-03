@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - Flowwow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-seedling"></i>
+                    Flowwow
+                </a>
+                <nav class="nav-main">
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Букеты</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="order.html">Заказать</a></li>
+                    </ul>
+                </nav>
+                <div class="header-icons">
+                    <a href="tel:+78005551615">
+                        <i class="fas fa-phone"></i>
+                        8‒800‒555‒16‒15
+                    </a>
+                    <a href="auth.html" class="btn-login">
+                        <i class="fas fa-user"></i>
+                        Войти
+                    </a>
+                    <a href="cart.html" class="cart-icon-header">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="cart-page">
+        <div class="cart-container">
+            <h1>Корзина</h1>
+            <div class="cart-content" id="cartContent">
+                <div class="cart-items" id="cartItems"></div>
+                <div class="cart-summary">
+                    <h3>Итого</h3>
+                    <div class="summary-row">
+                        <span>Товары:</span>
+                        <span id="summaryItems">0 ₽</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Доставка:</span>
+                        <span id="summaryDelivery">0 ₽</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Всего:</span>
+                        <span id="summaryTotal">0 ₽</span>
+                    </div>
+                    <button class="cart-checkout-btn" onclick="checkout()">Оформить заказ</button>
+                </div>
+            </div>
+            <div class="cart-empty" id="cartEmpty" style="display: none;">
+                <div class="cart-empty-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2>Корзина пуста</h2>
+                <p>Добавьте букеты в корзину, чтобы оформить заказ</p>
+                <a href="catalog.html" class="btn">Перейти в каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Букеты</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="order.html">Заказать</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Ростов-на-Дону</li>
+                        <li><i class="fas fa-phone"></i> 8‒800‒555‒16‒15</li>
+                        <li><i class="fas fa-envelope"></i> info@flower.ru</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Часы работы</h3>
+                    <ul>
+                        <li>Пн-Пт: 9:00 - 20:00</li>
+                        <li>Сб-Вс: 10:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Flowwow. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        function loadCart() { const savedCart = localStorage.getItem('flowwowCart'); if (savedCart) cart = JSON.parse(savedCart); updateCartCount(); }
+        function saveCart() { localStorage.setItem('flowwowCart', JSON.stringify(cart)); updateCartCount(); }
+        function updateCartCount() { const countElements = document.querySelectorAll('.cart-count'); const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0); countElements.forEach(el => el.textContent = totalItems); }
+        function removeFromCart(id) { cart = cart.filter(item => item.id !== id); saveCart(); renderCart(); }
+        function changeQuantity(id, change) { const item = cart.find(item => item.id === id); if (item) { item.quantity += change; if (item.quantity <= 0) removeFromCart(id); else { saveCart(); renderCart(); } } }
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartEmpty = document.getElementById('cartEmpty');
+            const cartContent = document.getElementById('cartContent');
+            if (!cartItems) return;
+            if (cart.length === 0) { if (cartContent) cartContent.style.display = 'none'; if (cartEmpty) cartEmpty.style.display = 'block'; return; }
+            if (cartContent) cartContent.style.display = 'grid';
+            if (cartEmpty) cartEmpty.style.display = 'none';
+            let html = ''; let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                html += `<div class="cart-item"><div class="cart-item-image" style="background-image: url('${item.image}')"></div><div class="cart-item-info"><h3>${item.name}</h3><p>${item.description || ''}</p><div class="cart-item-price">${item.price.toLocaleString()} ₽</div></div><div class="cart-item-quantity"><button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">-</button><span class="quantity-value">${item.quantity}</span><button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button><button class="cart-item-remove" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button></div></div>`;
+            });
+            cartItems.innerHTML = html;
+            document.getElementById('summaryItems').textContent = total.toLocaleString() + ' ₽';
+            document.getElementById('summaryTotal').textContent = total.toLocaleString() + ' ₽';
+        }
+        function checkout() { if (cart.length === 0) { alert('Корзина пуста!'); return; } const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0); alert(`Заказ оформлен на сумму ${total.toLocaleString()} ₽`); cart = []; saveCart(); window.location.href = 'order.html'; }
+        document.addEventListener('DOMContentLoaded', () => { loadCart(); renderCart(); const hamburger = document.querySelector('.hamburger'); const navMain = document.querySelector('.nav-main'); if (hamburger && navMain) { hamburger.addEventListener('click', () => navMain.classList.toggle('active')); } });
+    </script>
+</body>
+</html>

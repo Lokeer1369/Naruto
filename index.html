@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цветочная мастерская "Flowwow"</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-seedling"></i>
+                    Flowwow
+                </a>
+                <nav class="nav-main">
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Букеты</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="order.html">Заказать</a></li>
+                    </ul>
+                </nav>
+                <div class="header-icons">
+                    <a href="tel:+78005551615">
+                        <i class="fas fa-phone"></i>
+                        8‒800‒555‒16‒15
+                    </a>
+                    <a href="auth.html" class="btn-login">
+                        <i class="fas fa-user"></i>
+                        Войти
+                    </a>
+                    <a href="cart.html" class="cart-icon-header">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.pinimg.com/736x/04/99/5d/04995d268635d11f1ee0a659525a0711.jpg');">
+                <div class="container">
+                    <h1>Искусство цветов в каждом букете</h1>
+                    <p>Дарите эмоции с нашими авторскими букетами. Быстрая доставка по всему городу.</p>
+                    <a href="tel:+78005551615" class="btn">Заказать букет</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ПОПУЛЯРНЫЕ БУКЕТЫ ========== -->
+    <section class="popular">
+        <div class="container">
+            <h2 class="section-title">Популярные букеты</h2>
+            <p class="section-subtitle">Выберите идеальный букет для любого случая</p>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/1a/4f/69/1a4f691a708ad3a6c7a5681aa8a183e4.jpg');">
+                        <span class="product-badge">Хит продаж</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Нежность</h3>
+                        <p>Розы, пионы, эвкалипт</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(18)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">3 500 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(8, 'Нежность', 3500, 'https://i.pinimg.com/736x/1a/4f/69/1a4f691a708ad3a6c7a5681aa8a183e4.jpg', 'Розы, пионы, эвкалипт')">Заказать</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/c4/ae/f0/c4aef06a3a32c70ce1ed75271ab1d3e5.jpg');">
+                        <span class="product-badge new">Новинка</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Элегантность</h3>
+                        <p>Белые розы, гортензии</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(32)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">4 200 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(3, 'Элегантность', 4200, 'https://i.pinimg.com/736x/c4/ae/f0/c4aef06a3a32c70ce1ed75271ab1d3e5.jpg', 'Белые розы, гортензии')">Заказать</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/03/93/d7/0393d78272a9a765b7520dcb59154c57.jpg');">
+                        <span class="product-badge">Хит продаж</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Любимой</h3>
+                        <p>Красные розы, гипсофила</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(24)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">3 200 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(7, 'Любимой', 3200, 'https://i.pinimg.com/736x/03/93/d7/0393d78272a9a765b7520dcb59154c57.jpg', 'Красные розы, гипсофила')">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="catalog.html" class="btn btn-outline">Посмотреть всю коллекцию</a>
+            </div>
+        </div>
+    </section>
+
+<section class="categories">
+    <div class="container">
+        <h2 class="section-title">Категории букетов</h2>
+        <p class="section-subtitle">Выберите букет для особого случая</p>
+        <div class="category-grid">
+            <a href="category.html?cat=wedding" class="category-card">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600');"></div>
+                <h3>Свадебные</h3>
+            </a>
+            <a href="category.html?cat=birthday" class="category-card">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600');"></div>
+                <h3>День рождения</h3>
+            </a>
+            <a href="category.html?cat=romantic" class="category-card">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1518622358385-8ea7d0794bf6?w=600');"></div>
+                <h3>Романтические</h3>
+            </a>
+            <a href="category.html?cat=business" class="category-card">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=600');"></div>
+                <h3>Деловые</h3>
+            </a>
+        </div>
+    </div>
+</section>
+   <!-- ========== ПРЕИМУЩЕСТВА ========== -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Преимущества</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Быстрая доставка</h3>
+                <p>Доставка в день заказа в пределах города. Курьер позвонит за 30 минут до приезда.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Свежие цветы</h3>
+                <p>Только свежие цветы от проверенных поставщиков. Гарантия свежести 7 дней.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>Подарочная упаковка</h3>
+                <p>Красивая упаковка и открытка в подарок. Возможность добавить мягкую игрушку или конфеты.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Безопасная оплата</h3>
+                <p>Оплата онлайн или наличными при получении. Все платежи защищены.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ========== ОТЗЫВЫ ========== -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы наших клиентов</h2>
+            <p class="section-subtitle">Что говорят о нас покупатели</p>
+            <div class="testimonial-slider">
+                <div class="testimonial-card active">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Заказывала букет на юбилей мамы. Цветы были свежие, красивые, доставка точно в срок. Мама была в восторге!"</p>
+                    <div class="client-info">
+                        <div class="client-photo" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150');"></div>
+                        <div class="client-details">
+                            <h4>Екатерина Смирнова</h4>
+                            <p>Москва</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Потрясающий сервис! Заказал букет для девушки с доставкой в офис. Все прошло идеально!"</p>
+                    <div class="client-info">
+                        <div class="client-photo" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150');"></div>
+                        <div class="client-details">
+                            <h4>Дмитрий Иванов</h4>
+                            <p>Санкт-Петербург</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Регулярно заказываю цветы у Flowwow для бизнес-партнеров. Всегда профессиональный подход!"</p>
+                    <div class="client-info">
+                        <div class="client-photo" style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150');"></div>
+                        <div class="client-details">
+                            <h4>Елена Петрова</h4>
+                            <p>Екатеринбург</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Букеты</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="order.html">Заказать</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Ростов-на-Дону</li>
+                        <li><i class="fas fa-phone"></i> 8‒800‒555‒16‒15</li>
+                        <li><i class="fas fa-envelope"></i> info@flower.ru</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Часы работы</h3>
+                    <ul>
+                        <li>Пн-Пт: 9:00 - 20:00</li>
+                        <li>Сб-Вс: 10:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Flowwow. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <button class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Уведомление корзины -->
+    <div class="cart-notification" id="cartNotification">
+        <div class="cart-notification-icon">🛒</div>
+        <span class="cart-notification-text">товар добавлен в корзину</span>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        let cart = [];
+
+        // Загрузка корзины из localStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('flowwowCart');
+            if (savedCart) cart = JSON.parse(savedCart);
+            updateCartCount();
+        }
+
+        // Сохранение корзины
+        function saveCart() {
+            localStorage.setItem('flowwowCart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        // Обновление счетчика корзины
+        function updateCartCount() {
+            const countElements = document.querySelectorAll('.cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            countElements.forEach(el => el.textContent = totalItems);
+        }
+
+        // Добавление в корзину
+        function addToCart(id, name, price, image, description = '') {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, image, description, quantity: 1 });
+            }
+            saveCart();
+            showCartNotification();
+        }
+
+        // Показ уведомления
+        function showCartNotification() {
+            const notification = document.getElementById('cartNotification');
+            if (notification) {
+                notification.classList.add('show');
+                setTimeout(() => notification.classList.remove('show'), 3000);
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCart();
+
+            // Гамбургер меню
+            const hamburger = document.querySelector('.hamburger');
+            const navMain = document.querySelector('.nav-main');
+            if (hamburger && navMain) {
+                hamburger.addEventListener('click', () => navMain.classList.toggle('active'));
+            }
+
+            // Кнопка наверх
+            const scrollTop = document.querySelector('.scroll-top');
+            if (scrollTop) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) scrollTop.classList.add('active');
+                    else scrollTop.classList.remove('active');
+                });
+                scrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            }
+
+            // Слайдер отзывов
+            const testimonialCards = document.querySelectorAll('.testimonial-card');
+            let currentTestimonial = 0;
+            if (testimonialCards.length > 0) {
+                setInterval(() => {
+                    testimonialCards.forEach((card, i) => {
+                        card.classList.remove('active');
+                        if (i === currentTestimonial) card.classList.add('active');
+                    });
+                    currentTestimonial = (currentTestimonial + 1) % testimonialCards.length;
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

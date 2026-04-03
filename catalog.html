@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowwow - Каталог букетов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-seedling"></i>
+                    Flowwow
+                </a>
+                <nav class="nav-main">
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Букеты</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="order.html">Заказать</a></li>
+                    </ul>
+                </nav>
+                <div class="header-icons">
+                    <a href="tel:+78005551615">
+                        <i class="fas fa-phone"></i>
+                        8‒800‒555‒16‒15
+                    </a>
+                    <a href="auth.html" class="btn-login">
+                        <i class="fas fa-user"></i>
+                        Войти
+                    </a>
+                    <a href="cart.html" class="cart-icon-header">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="catalog-header">
+        <div class="container">
+            <h1 class="catalog-title">Каталог букетов</h1>
+            <p class="catalog-subtitle">Выберите идеальный букет для любого случая - от романтического свидания до торжественного мероприятия</p>
+        </div>
+    </section>
+
+    <section class="catalog-filters">
+        <div class="container">
+            <div class="filter-tabs">
+                <a href="category.php?cat=all" class="filter-tab active">Все букеты</a>
+                <a href="category.php?cat=romantic" class="filter-tab">Романтические</a>
+                <a href="category.php?cat=wedding" class="filter-tab">Свадебные</a>
+                <a href="category.php?cat=spring" class="filter-tab">Весенние</a>
+                <a href="category.php?cat=birthday" class="filter-tab">День рождения</a>
+                <a href="category.php?cat=business" class="filter-tab">Деловые</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="popular">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/1a/4f/69/1a4f691a708ad3a6c7a5681aa8a183e4.jpg');">
+                        <span class="product-badge">Хит продаж</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Нежность</h3>
+                        <p>Розы, пионы, эвкалипт</p>
+                        <div class="product-price">
+                            <span class="current-price">3 500 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(8, 'Нежность', 3500, 'https://i.pinimg.com/736x/1a/4f/69/1a4f691a708ad3a6c7a5681aa8a183e4.jpg', 'Розы, пионы, эвкалипт')">Заказать</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/c4/ae/f0/c4aef06a3a32c70ce1ed75271ab1d3e5.jpg');">
+                        <span class="product-badge new">Новинка</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Элегантность</h3>
+                        <p>Белые розы, гортензии</p>
+                        <div class="product-price">
+                            <span class="current-price">4 200 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(3, 'Элегантность', 4200, 'https://i.pinimg.com/736x/c4/ae/f0/c4aef06a3a32c70ce1ed75271ab1d3e5.jpg', 'Белые розы, гортензии')">Заказать</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/c3/e2/60/c3e26031a5be296b2db4df0cbe002d74.jpg');">
+                        <span class="product-badge">Сезонный</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Радость</h3>
+                        <p>Яркие герберы и хризантемы</p>
+                        <div class="product-price">
+                            <span class="current-price">3 200 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(5, 'Радость', 3200, 'https://i.pinimg.com/736x/c3/e2/60/c3e26031a5be296b2db4df0cbe002d74.jpg', 'Яркие герберы и хризантемы')">Заказать</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/f9/33/bb/f933bbe990be5869572403ecf0b7b10f.jpg');">
+                        <span class="product-badge">Эксклюзив</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Королевский</h3>
+                        <p>Орхидеи, розы, каллы</p>
+                        <div class="product-price">
+                            <span class="current-price">6 500 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(9, 'Королевский', 6500, 'https://i.pinimg.com/736x/f9/33/bb/f933bbe990be5869572403ecf0b7b10f.jpg', 'Орхидеи, розы, каллы')">Заказать</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/03/93/d7/0393d78272a9a765b7520dcb59154c57.jpg');">
+                        <span class="product-badge">Хит продаж</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Любимой</h3>
+                        <p>Красные розы, гипсофила</p>
+                        <div class="product-price">
+                            <span class="current-price">3 200 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(7, 'Любимой', 3200, 'https://i.pinimg.com/736x/03/93/d7/0393d78272a9a765b7520dcb59154c57.jpg', 'Красные розы, гипсофила')">Заказать</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/b2/96/77/b2967780076aac925b6c4a7398be6788.jpg');">
+                        <span class="product-badge">Бестселлер</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Невеста</h3>
+                        <p>Белые пионы, розы, эвкалипт</p>
+                        <div class="product-price">
+                            <span class="current-price">5 000 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(4, 'Невеста', 5000, 'https://i.pinimg.com/736x/b2/96/77/b2967780076aac925b6c4a7398be6788.jpg', 'Белые пионы, розы, эвкалипт')">Заказать</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/1b/d5/bc/1bd5bca8f6efdfcee2b1c03e0906dc40.jpg');">
+                    </div>
+                    <div class="product-info">
+                        <h3>Праздник</h3>
+                        <p>Ранункулюсы, тюльпаны и гиацинты</p>
+                        <div class="product-price">
+                            <span class="current-price">4 800 ₽</span>
+                        </div>
+                        <button class="btn btn-small" onclick="addToCart(6, 'Праздник', 4800, 'https://i.pinimg.com/736x/1b/d5/bc/1bd5bca8f6efdfcee2b1c03e0906dc40.jpg', 'Ранункулюсы, тюльпаны и гиацинты')">Заказать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog-cta">
+        <div class="container">
+            <h2>Не нашли нужный букет?</h2>
+            <p>Мы создадим индивидуальную композицию специально для вас</p>
+            <a href="order.html" class="btn">Позвонить флористу</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Букеты</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="order.html">Заказать</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Ростов-на-Дону</li>
+                        <li><i class="fas fa-phone"></i> 8‒800‒555‒16‒15</li>
+                        <li><i class="fas fa-envelope"></i> info@flower.ru</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Часы работы</h3>
+                    <ul>
+                        <li>Пн-Пт: 9:00 - 20:00</li>
+                        <li>Сб-Вс: 10:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Flowwow. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-notification" id="cartNotification">
+        <div class="cart-notification-icon">🛒</div>
+        <span class="cart-notification-text">товар добавлен в корзину</span>
+    </div>
+
+    <script>
+        let cart = [];
+        function loadCart() { const savedCart = localStorage.getItem('flowwowCart'); if (savedCart) cart = JSON.parse(savedCart); updateCartCount(); }
+        function saveCart() { localStorage.setItem('flowwowCart', JSON.stringify(cart)); updateCartCount(); }
+        function updateCartCount() { const countElements = document.querySelectorAll('.cart-count'); const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0); countElements.forEach(el => el.textContent = totalItems); }
+        function addToCart(id, name, price, image, description = '') { const existingItem = cart.find(item => item.id === id); if (existingItem) { existingItem.quantity += 1; } else { cart.push({ id, name, price, image, description, quantity: 1 }); } saveCart(); showCartNotification(); }
+        function showCartNotification() { const notification = document.getElementById('cartNotification'); if (notification) { notification.classList.add('show'); setTimeout(() => notification.classList.remove('show'), 3000); } }
+        document.addEventListener('DOMContentLoaded', () => { loadCart(); const hamburger = document.querySelector('.hamburger'); const navMain = document.querySelector('.nav-main'); if (hamburger && navMain) { hamburger.addEventListener('click', () => navMain.classList.toggle('active')); } });
+    </script>
+</body>
+</html>
